@@ -18,6 +18,8 @@ const userSchema = new mongose.Schema({
     gender: {
         type: String,
         required: true,
+        enum: ['male', 'female', 'other'],
+        default: 'male',
     },
     phone: {
         type: String,
@@ -25,11 +27,14 @@ const userSchema = new mongose.Schema({
     },
     role: {
         type: String,
-        enum: ['user', 'admin'],
-        default: 'user',
-    },
-    timestamps: true // Date created & updated 
+        enum: ['superadmin', 'storekeeper', 'salesperson'],
+        default: 'salesperson',
+    }
+   },
+   {timestamps: true} // Date created & updated 
  
-});
+);
 
 const User = mongose.model('User', userSchema);
+
+module.exports = User; // export the model to be used in other files

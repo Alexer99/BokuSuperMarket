@@ -10,7 +10,7 @@ router.post('/createproducts', productController.createProduct);
 
 router.put('/updateproducts/:id', productController.updateProduct);
 
-router.get('/getproducts/:id', productController.getProductById);
+router.get('/getproductby/:id', productController.getProductById);
 
 router.get('/getallproducts', productController.getAllProducts);
 

@@ -4,6 +4,12 @@ const Product = require('../Models/products');
 // Create a product
 exports.createProduct = async (req, res) => {
     try {
+
+        // Check if all required fields are provided
+        if (!req.body.name || !req.body.description || !req.body.price || !req.body.size || !req.body.quantity || !req.body.color) {
+            return res.status(400).json({ message: 'All fields are required' });
+        }
+        
         const { name, description, price, size, quantity, color } = req.body;
 
         const product = new Product({name, description, price, size, quantity, color});
